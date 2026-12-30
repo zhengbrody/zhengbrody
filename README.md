@@ -22,7 +22,7 @@ A web app that shows investors what could hurt their portfolio. Live at [mindmar
 An LLM inference engine I wrote from scratch to learn how serving works: the Llama forward pass, paged KV cache, scheduler and sampler.
 
 - Logits match Hugging Face bit for bit on Llama-3.2-1B.
-- Paging cut wasted cache memory from 80.6% to 1.8% on 1,000 ShareGPT conversations, enough room for 4.4× more requests.
+- Paging cut wasted cache memory from 80.6% to 1.8% on 1,000 ShareGPT conversations, enough room for 4.4× as many requests.
 - A small probe reads the model's activations and flags harmful prompts. It scored 0.992 AUROC, against 0.967 for Llama Guard 3 1B on the same prompts. The probe was trained on data from the same sources and Guard was not.
 - While building it I found that attention on Apple GPUs sometimes returned wrong values in PyTorch 2.9. The [write-up](https://github.com/zhengbrody/Safeinfer#debugging-story-a-silent-mps-kernel-bug) covers how I caught it.
 - Benchmarks so far are on CPU. GPU runs are next.
